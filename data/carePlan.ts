@@ -4,7 +4,7 @@ export const CARE_PLAN = {
   price: '$99',
   period: 'per month',
   tagline: 'Your website, looked after by the person who built it. Cancel anytime.',
-  inquiryHref: '/website-care?interest=care-plan#start',
+  inquiryHref: '/website-care/?interest=care-plan#start',
   homeInquiryHref: '/?interest=care-plan#mockup',
 }
 
@@ -20,7 +20,7 @@ export const careIncludes = [
 export const careFaqs = [
   { q: 'Does it work with a site you did not build?', a: 'In most cases, yes. Send me the address and I will take a look first. If I cannot support it well, I will tell you before you pay anything.' },
   { q: 'What if I need more than one hour of edits?', a: 'Extra edits are available at a simple hourly rate that I will quote you up front. Unused edit time does not roll over.' },
-  { q: 'How is this different from Site Care ($49/mo)?', a: 'Site Care covers updates, uptime checks and a monthly report. The Care Plan adds monthly off-site backups, security and plugin updates, up to 1 hour of content edits, and priority email support.' },
+  { q: 'What does the $99/month Website Care Plan include?', a: 'Hosting and uptime monitoring, security and plugin updates, monthly backups, up to 1 hour of content edits, a monthly health report, and fast email support. Cancel anytime.' },
   { q: 'How do I sign up?', a: 'Send the short form on this page. I will reply by email, look at your site, confirm it is a fit, and set up your first month. There is no long contract.' },
   { q: 'Can I cancel?', a: 'Anytime. Tell me by email and the plan ends at the close of the month you are in. No fees, no hoops.' },
 ]

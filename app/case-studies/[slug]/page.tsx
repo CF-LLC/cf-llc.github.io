@@ -20,7 +20,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!c) notFound()
   const external = c.url.startsWith('http')
   return (
-    <CaseStudyShell>
+    <CaseStudyShell current="cases">
       <p className="mt-6 text-xs uppercase tracking-[0.2em] text-white/60"><a href="/case-studies" className="hover:text-white">Case studies</a> / {c.name}</p>
       <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">{c.name}</h1>
       <p className="mt-2 text-lg" style={{ color: c.accent }}>{c.tagline}</p>

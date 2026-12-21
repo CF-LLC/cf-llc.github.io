@@ -7,7 +7,7 @@ export const metadata: Metadata = pageSeo('/case-studies', 'Case studies — CF 
 
 export default function CaseStudies() {
   return (
-    <CaseStudyShell>
+    <CaseStudyShell current="cases">
       <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Case studies</h1>
       <p className="mt-3 max-w-2xl text-white/75">Products we built and run ourselves. Every number links to where you can check it; anything we can’t show yet is marked “to be added”.</p>
       <ul className="mt-10 grid gap-5 sm:grid-cols-2">

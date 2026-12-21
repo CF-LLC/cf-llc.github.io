@@ -1,5 +1,6 @@
 import MockupForm from './MockupForm'
 import CaseStudyShell from './CaseStudyShell'
+import PackageCta from './PackageCta'
 import { packages } from '@/data/packages'
 
 const SITE = 'https://cf-llc.github.io'
@@ -22,13 +23,13 @@ const faqs = [
 export const nwaMeta = {
   title: 'Websites for Bentonville and NWA small businesses — CF LLC',
   description:
-    'Mobile-friendly websites for small businesses in Bentonville and Northwest Arkansas. Starter Site $499 setup + $39/mo, Pro Site $1,200 setup + $59/mo, Site Care $49/mo. Get a free homepage mockup.',
+    'Mobile-friendly websites for small businesses in Bentonville and Northwest Arkansas. Starter Site $499 setup + $39/mo, Pro Site $1,200 setup + $59/mo, Website Care Plan $99/month. Get a free homepage mockup.',
   canonical: `${SITE}/nwa`,
 }
 
 export default function NwaLanding() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide current="nwa">
       <p className="kicker mt-6">Bentonville &amp; Northwest Arkansas</p>
       <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Websites for Bentonville and NWA small businesses</h1>
       <p className="mt-4 max-w-2xl leading-7 text-white/80">
@@ -50,13 +51,11 @@ export default function NwaLanding() {
               <ul className="mt-4 flex-1 list-disc space-y-1 pl-5 text-white/80">
                 {p.items.map((i) => <li key={i}>{i}</li>)}
               </ul>
-              <a href={p.href} className="mt-6 rounded-md bg-[#eceae4] px-5 py-3 text-center font-semibold text-[#070708] hover:bg-white">
-                Buy {p.name}<span className="sr-only"> (secure checkout on Stripe)</span>
-              </a>
+              <PackageCta pkg={p} className="mt-6 rounded-md bg-[#eceae4] px-5 py-3 text-center font-semibold text-[#070708] hover:bg-white" />
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-white/75">Checkout is handled securely by Stripe. Not sure which fits? Start with a free mockup below.</p>
+        <p className="mt-6 text-sm text-white/75">Starter Site and Pro Site checkout is handled securely by Stripe. The Website Care Plan starts with a short inquiry on the <a href="/website-care/" className="underline">Care Plan page</a>. Not sure which fits? Start with a free mockup below.</p>
       </section>
 
       <section id="mockup" aria-labelledby="nwa-mockup-title" className="mt-16 scroll-mt-6">
@@ -84,7 +83,7 @@ export default function NwaLanding() {
       <section aria-labelledby="nwa-sources-title" className="mt-16 text-sm text-white/60">
         <h2 id="nwa-sources-title" className="font-semibold uppercase tracking-[0.18em] text-white/50">Sources</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>Package names and prices (Starter Site $499 setup + $39/mo, Pro Site $1,200 setup + $59/mo, Site Care $49/mo) are the same figures published on the <a href="/#packages" className="underline">Packages section</a> of this site.</li>
+          <li>Package names and prices (Starter Site $499 setup + $39/mo, Pro Site $1,200 setup + $59/mo, Website Care Plan $99/month) are the same figures published on the <a href="/#packages" className="underline">Packages section</a> of this site.</li>
           <li>Turnaround wording for a Starter Site matches the <a href="/#faq" className="underline">FAQ on the home page</a>.</li>
           <li>The free mockup request uses the same email form as the rest of this site. There are no testimonials or performance statistics on this page.</li>
         </ul>

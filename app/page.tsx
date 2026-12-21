@@ -5,6 +5,7 @@ import MockupForm from '@/components/MockupForm'
 import QuoteQuiz from '@/components/QuoteQuiz'
 import { packages } from '@/data/packages'
 import { CARE_PLAN, careIncludes } from '@/data/carePlan'
+import PackageCta from '@/components/PackageCta'
 import SiteFooter from '@/components/SiteFooter'
 import type { Metadata } from 'next'
 import { pageSeo, SITE_DESCRIPTION } from '@/lib/seo'
@@ -22,7 +23,7 @@ const steps = [
 ]
 
 const faqs = [
-  { q: 'Where is my site hosted?', a: 'Starter Site and Pro Site include hosting in the monthly fee, so there is nothing extra to set up. If you already have a site and host, Site Care covers updates and uptime checks for it.' },
+  { q: 'Where is my site hosted?', a: 'Starter Site and Pro Site include hosting in the monthly fee, so there is nothing extra to set up. If you already have a site, the $99/month Website Care Plan covers hosting and uptime monitoring, security and plugin updates, monthly backups, up to 1 hour of content edits, a monthly health report, and fast email support.' },
   { q: 'Can I make edits later?', a: 'Yes. Starter Site includes updates as part of the monthly fee: email me what you want changed. Pro Site includes 2 revision rounds during the build, and updates after launch are covered by the monthly fee.' },
   { q: 'How long does it take?', a: 'A Starter Site is typically live within about a week of approving your mockup, as long as I have your text and photos. Pro Sites take longer depending on pages and features; I will give you an estimate up front.' },
   { q: 'Do I need to be local?', a: 'No. Everything is done remotely by email, for small businesses anywhere in the US.' },
@@ -36,17 +37,17 @@ export default function Home() {
       <SpaceFlight />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
       <header className="fixed inset-x-0 top-0 z-30 border-b border-white/5 bg-[#05040a]/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-x-3 px-4 py-3 sm:px-8 sm:py-4 sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-8 sm:py-4">
           <a href="#main" className="whitespace-nowrap text-sm font-semibold tracking-[0.18em] text-white">CF LLC</a>
-          <nav aria-label="Main" className="flex gap-x-3 text-xs text-white/80 sm:gap-x-5 sm:text-sm">
+          <nav aria-label="Main" className="flex min-w-0 flex-1 flex-wrap justify-end gap-x-3 gap-y-1 text-xs text-white/80 sm:gap-x-5 sm:text-sm">
             <a href="#stop-saas" className="hover:text-white">Projects</a>
             <a href="#packages" className="hover:text-white">Packages</a>
-            <a href="/website-care" className="whitespace-nowrap hover:text-white">Care Plan</a>
+            <a href="/website-care/" className="whitespace-nowrap hover:text-white">Care Plan</a>
             <a href="#quote" className="whitespace-nowrap hover:text-white">Get a quote</a>
-            <a href="/nwa" className="whitespace-nowrap hover:text-white">Bentonville &amp; NWA</a>
-            <a href="/sample-homepages" className="whitespace-nowrap hover:text-white">Sample homepages</a>
-            <a href="/case-studies" className="whitespace-nowrap hover:text-white">Case studies</a>
-            <a href="/ecosystem" className="hover:text-white">Ecosystem</a>
+            <a href="/nwa/" className="whitespace-nowrap hover:text-white">Bentonville &amp; NWA</a>
+            <a href="/sample-homepages/" className="whitespace-nowrap hover:text-white">Sample homepages</a>
+            <a href="/case-studies/" className="whitespace-nowrap hover:text-white">Case studies</a>
+            <a href="/ecosystem/" className="hover:text-white">Ecosystem</a>
             <a href="#mockup" className="whitespace-nowrap font-semibold text-white underline underline-offset-4">Free mockup</a>
           </nav>
         </div>
@@ -92,13 +93,11 @@ export default function Home() {
                   <ul className="mt-4 flex-1 list-disc space-y-1 pl-5 text-white/80">
                     {p.items.map((i) => <li key={i}>{i}</li>)}
                   </ul>
-                  <a href={p.href} className="mt-6 rounded-md bg-[#eceae4] px-5 py-3 text-center font-semibold text-[#070708] hover:bg-white">
-                    Buy {p.name}<span className="sr-only"> (secure checkout on Stripe)</span>
-                  </a>
+                  <PackageCta pkg={p} className="mt-6 rounded-md bg-[#eceae4] px-5 py-3 text-center font-semibold text-[#070708] hover:bg-white" />
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-white/75">Checkout is handled securely by Stripe. Not sure which fits? <a href="#quote" className="underline">Get a quote in 60 seconds</a>, <a href="#mockup" className="underline">start with a free mockup</a>, or <a href="/sample-homepages" className="underline">see sample homepages</a>.</p>
+            <p className="mt-6 text-sm text-white/75">Starter Site and Pro Site checkout is handled securely by Stripe. The Website Care Plan starts with a short inquiry on the <a href="/website-care/" className="underline">Care Plan page</a>. Not sure which fits? <a href="#quote" className="underline">Get a quote in 60 seconds</a>, <a href="#mockup" className="underline">start with a free mockup</a>, or <a href="/sample-homepages/" className="underline">see sample homepages</a>.</p>
           </div>
         </section>
 
@@ -111,7 +110,7 @@ export default function Home() {
                 <p className="mt-4 leading-7 text-white/80">{CARE_PLAN.tagline} Monitoring, updates, backups, a little time for edits, and a monthly report, all handled for you.</p>
                 <div className="mt-6 flex flex-wrap gap-3">
                   <a href={CARE_PLAN.homeInquiryHref} className="rounded-md bg-[#eceae4] px-6 py-3 font-semibold text-[#070708] hover:bg-white">Get the Care Plan →</a>
-                  <a href="/website-care" className="rounded-md border border-white/30 px-6 py-3 font-semibold text-white hover:border-white">See everything included</a>
+                  <a href="/website-care/" className="rounded-md border border-white/30 px-6 py-3 font-semibold text-white hover:border-white">See everything included</a>
                 </div>
                 <p className="mt-3 text-sm text-white/70">No contract. Cancel anytime.</p>
               </div>
@@ -132,7 +131,7 @@ export default function Home() {
               <p className="kicker">About a minute</p>
               <h2 id="quote-title" className="display-title mt-4 text-4xl text-white sm:text-5xl">Get a quote in 60 seconds</h2>
               <p className="mt-4 leading-7 text-white/80">
-                Four short questions about your business, pages, timeline, and whether you need ongoing care. I&apos;ll recommend Starter Site ($499 setup + $39/mo), Pro Site ($1,200 setup + $59/mo), or Site Care ($49/mo) — the same packages listed above — and you can send me the request.
+                Four short questions about your business, pages, timeline, and whether you need ongoing care. I&apos;ll recommend Starter Site ($499 setup + $39/mo), Pro Site ($1,200 setup + $59/mo), or the Website Care Plan ($99/month) — the same packages listed above — and you can send me the request.
               </p>
               <p className="mt-4 text-sm text-white/70">Prefer a longer path? <a href="#mockup" className="underline">Request a free homepage mockup</a> instead. You only pay when you choose a package.</p>
             </div>

@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from 'react'
 import { CONTACT_EMAIL, submitInquiry } from '@/lib/form'
+import PackageCta from '@/components/PackageCta'
 import {
   BUSINESS_OPTIONS,
   CARE_OPTIONS,
@@ -190,10 +191,7 @@ export default function QuoteQuiz() {
             </ul>
           ) : null}
           <p className="mt-4">
-            <a href={rec.pkg.href} className="inline-block rounded-md bg-[#eceae4] px-5 py-3 font-semibold text-[#070708] hover:bg-white">
-              Buy {rec.pkg.name}
-              <span className="sr-only"> (secure checkout on Stripe)</span>
-            </a>
+            <PackageCta pkg={rec.pkg} className="inline-block rounded-md bg-[#eceae4] px-5 py-3 font-semibold text-[#070708] hover:bg-white" />
           </p>
           <button type="button" className="mt-4 text-sm text-white/70 underline" onClick={() => { setAnswers(preset?.answers ?? {}); setStep(preset?.step ?? 0); setStatus('idle') }}>
             Start over
@@ -201,7 +199,7 @@ export default function QuoteQuiz() {
 
           <form onSubmit={onSubmit} className="relative mt-10 grid gap-5 border-t border-white/15 pt-8" aria-describedby="quote-form-note">
             <h3 className="text-2xl text-white">Next step: send this quote request</h3>
-            <p className="text-sm text-white/75">Tell me your business name and email and I&apos;ll write you back. You can also buy the package above if you already know you want it.</p>
+            <p className="text-sm text-white/75">Tell me your business name and email and I&apos;ll write you back. {rec.pkg.checkout === 'inquiry' ? 'The Website Care Plan starts with a short inquiry — there is no checkout on this page.' : 'You can also buy the package above if you already know you want it.'}</p>
             <div>
               <label htmlFor="quote-business" className="font-semibold">Business name</label>
               <input id="quote-business" name="business" required autoComplete="organization" className={field} onChange={(e) => setDraft((c) => ({ ...c, business: e.target.value }))} />

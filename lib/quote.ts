@@ -27,7 +27,7 @@ export const TIMELINE_OPTIONS = [
 
 export const CARE_OPTIONS = [
   { id: 'hosting', label: 'Yes, include hosting and updates' },
-  { id: 'care-only', label: 'I already have a site and just need care (updates and uptime checks)' },
+  { id: 'care-only', label: 'I already have a site and just need the Website Care Plan' },
   { id: 'not-sure', label: 'Not sure yet' },
 ] as const
 
@@ -58,12 +58,12 @@ const byName = (name: string) => {
  * Recommend a live package from the published price sheet only.
  * Reasons are limited to facts already on the packages list / FAQ:
  * Starter is 1–3 pages; Pro is up to 8 pages and lists booking, menu or gallery;
- * Site Care is for an existing site.
+ * Website Care Plan is for an existing site.
  */
 export function recommendQuote(a: QuoteAnswers): QuoteRecommendation {
   const starter = byName('Starter Site')
   const pro = byName('Pro Site')
-  const care = byName('Site Care')
+  const care = byName('Website Care Plan')
 
   const alreadyHasSite = a.business === 'has-site' || a.pages === 'already-have' || a.care === 'care-only'
   const wantsNewBuild = a.pages === '1-3' || a.pages === 'up-to-8'
@@ -71,7 +71,7 @@ export function recommendQuote(a: QuoteAnswers): QuoteRecommendation {
     return {
       pkg: care,
       reason:
-        'You already have a site and do not need new pages, so Site Care fits: updates, uptime checks, and a monthly report for an existing site.',
+        'You already have a site and do not need new pages, so the $99/month Website Care Plan fits: hosting and uptime monitoring, security and plugin updates, monthly backups, up to 1 hour of content edits, a monthly health report, and fast email support.',
     }
   }
 
