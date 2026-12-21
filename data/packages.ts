@@ -1,5 +1,6 @@
 // Live storefront packages. Prices match the approved price sheet and the home page.
-// Stripe links are the existing house payment links (metadata rep=house, source=storefront).
+// Starter Site and Pro Site use the existing house Stripe payment links
+// (metadata rep=house, source=storefront). The Website Care Plan is inquiry-only.
 export type SitePackage = {
   name: string
   price: string
@@ -8,6 +9,7 @@ export type SitePackage = {
   items: string[]
   href: string
   featured: boolean
+  checkout: 'stripe' | 'inquiry'
 }
 
 export const packages: SitePackage[] =
@@ -20,6 +22,7 @@ export const packages: SitePackage[] =
     items: ['1–3 pages', 'Mobile-first design', 'Contact form', 'Hosting & updates'],
     href: 'https://buy.stripe.com/14A28rg2Ua0p0nE77V4c80l',
     featured: true,
+    checkout: 'stripe',
   },
   {
     name: 'Pro Site',
@@ -29,14 +32,16 @@ export const packages: SitePackage[] =
     items: ['Up to 8 pages', 'Booking, menu or gallery', 'Basic SEO', '2 revision rounds'],
     href: 'https://buy.stripe.com/4gMdR9bME3C1daq1NB4c80m',
     featured: false,
+    checkout: 'stripe',
   },
   {
-    name: 'Site Care',
-    price: '$49',
+    name: 'Website Care Plan',
+    price: '$99',
     priceNote: 'per month',
-    blurb: 'Already have a site? I keep it updated and watched.',
-    items: ['Updates', 'Uptime checks', 'Monthly report', 'For an existing site'],
-    href: 'https://buy.stripe.com/dRm8wP6ska0pdaqdwj4c80n',
+    blurb: 'Already have a site? I keep it hosted, monitored, updated, backed up, and current.',
+    items: ['Hosting & uptime monitoring', 'Security & plugin updates', 'Monthly backups', 'Up to 1 hour of edits', 'Monthly health report', 'Fast email support'],
+    href: '/website-care/',
     featured: false,
+    checkout: 'inquiry',
   },
 ]

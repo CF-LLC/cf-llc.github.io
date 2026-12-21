@@ -12,7 +12,7 @@ export const metadata: Metadata = pageSeo('/sample-homepages', 'Sample homepages
 
 export default function SampleHomepagesPage() {
   return (
-    <CaseStudyShell wide>
+    <CaseStudyShell wide current="samples">
       <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-white sm:text-5xl">Sample homepages</h1>
       <p className="mt-3 max-w-3xl text-white/75">
         These are sample homepage mockups I use to show layout options. Every business name, town, and line of copy on the mockups is made up.

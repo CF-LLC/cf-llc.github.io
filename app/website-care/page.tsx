@@ -4,6 +4,7 @@ import { pageSeo } from '@/lib/seo'
 import { CARE_PLAN, careFaqs, careIncludes } from '@/data/carePlan'
 import MockupForm from '@/components/MockupForm'
 import SiteFooter from '@/components/SiteFooter'
+import SiteHeader from '@/components/SiteHeader'
 
 export const metadata: Metadata = pageSeo(
   '/website-care',
@@ -33,17 +34,7 @@ export default function WebsiteCarePage() {
     <div className="site-shell min-h-screen bg-[#070708] text-[#eceae4]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-black">Skip to content</a>
-      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-5 sm:px-8">
-        <a href="/" className="text-sm font-semibold tracking-[0.18em] text-white">CF LLC</a>
-        <nav aria-label="Main" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
-          <a href="/#packages" className="hover:text-white">Packages</a>
-          <a href="/website-care" className="font-semibold text-white underline underline-offset-4" aria-current="page">Care Plan</a>
-          <a href="/quote" className="hover:text-white">Get a quote</a>
-          <a href="/nwa" className="hover:text-white">Bentonville &amp; NWA</a>
-          <a href="/case-studies" className="hover:text-white">Case studies</a>
-          <a href="/#mockup" className="hover:text-white">Free mockup</a>
-        </nav>
-      </header>
+      <SiteHeader current="care" />
 
       <main id="main">
         <section className="relative overflow-hidden border-b border-white/10">
@@ -109,7 +100,7 @@ export default function WebsiteCarePage() {
                 </li>
               ))}
             </ol>
-            <p className="mt-8 text-sm text-white/75">Need a new site first? See the <a href="/#packages" className="underline">Starter and Pro packages</a>, or get a <a href="/#mockup" className="underline">free homepage mockup</a>. Want a lighter option? <a href="/#packages" className="underline">Site Care is $49/month</a>.</p>
+            <p className="mt-8 text-sm text-white/75">Need a new site first? See the <a href="/#packages" className="underline">Starter and Pro packages</a>, or get a <a href="/#mockup" className="underline">free homepage mockup</a>.</p>
           </div>
         </section>
 
