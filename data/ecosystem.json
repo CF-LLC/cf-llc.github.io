@@ -98,7 +98,7 @@
     }
   ],
   "repos": {
-    "_comment": "Repo nodes are generated at build time by scripts/fetch-repos.mjs into data/repos.json (public repos only). Private repos are NEVER fetched or named: only the count below and which existing site nodes they back (by node id). Update the count by hand.",
+    "_comment": "Repo nodes are generated at build time by scripts/fetch-repos.mjs into data/repos.json (public repos only). Private repos are NEVER fetched or named: only the count below and which existing site nodes they back (by node id). linkedSites is positional: index i maps to private repo i. Keep empty slots so later entries do not shift. Update the count by hand.",
     "owners": [
       {
         "login": "CF-LLC",
@@ -119,6 +119,9 @@
       ],
       "CF-LLC/ocean-dive": [
         "ocean-dive"
+      ],
+      "CF-LLC/funnel-maker": [
+        "saasnation"
       ]
     },
     "private": {
@@ -126,12 +129,14 @@
       "linkedSites": [
         "hq",
         "sales",
+        "",
         "ig",
         "saasnation"
       ]
     },
     "homepageOverride": {
-      "CF-LLC/ocean-dive": "https://cf-llc.github.io/ocean-dive/"
+      "CF-LLC/ocean-dive": "https://cf-llc.github.io/ocean-dive/",
+      "CF-LLC/funnel-maker": "https://saasnation.site/"
     }
   }
 }

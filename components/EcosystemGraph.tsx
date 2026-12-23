@@ -48,9 +48,11 @@ const repoLinks: { source: string; target: string }[] = []
   repoNodes.push({ id, name: r.name, group: r.live ? 'repo' : 'repoDark', kind: 'repo', zone: r.live ? 'live' : 'dark', parent: r.live ? sites[0] || data.center.id : undefined, desc: r.desc || undefined, gh: r.url, home: r.homepage, lang: r.lang, owner: r.owner, fork: r.fork })
   if (r.live) (sites.length ? sites : [data.center.id]).forEach((s) => repoLinks.push({ source: s, target: id }))
 })
-const PRIVATE = repoData.private as { count: number; linkedSites: string[] }
+const PRIVATE = repoData.private as { count: number; linkedSites: (string | null)[] }
+const LINKED_PRIVATE = PRIVATE.linkedSites.filter((id) => id && siteIds.has(id)).length
 for (let i = 0; i < PRIVATE.count; i++) {
-  const site = PRIVATE.linkedSites[i] && siteIds.has(PRIVATE.linkedSites[i]) ? PRIVATE.linkedSites[i] : undefined
+  const linked = PRIVATE.linkedSites[i]
+  const site = linked && siteIds.has(linked) ? linked : undefined
   const id = `p:${i}`
   repoNodes.push({ id, name: 'Private repo', group: 'repoPrivate', kind: 'repo', zone: site ? 'live' : 'dark', parent: site })
   if (site) repoLinks.push({ source: site, target: id })
@@ -644,7 +646,7 @@ export default function EcosystemGraph() {
           ))}
         </ul>
       </details>
-      <p className="mt-4 text-sm text-white/55">🔒 Plus {REPO_STATS.priv} private repositories (names hidden){PRIVATE.linkedSites.length ? `, ${PRIVATE.linkedSites.length} of which power the private tools above` : ''}.</p>
+      <p className="mt-4 text-sm text-white/55">🔒 Plus {REPO_STATS.priv} private repositories (names hidden){LINKED_PRIVATE ? `, ${LINKED_PRIVATE} of which power the private tools above` : ''}.</p>
     </section>
   )
 }
