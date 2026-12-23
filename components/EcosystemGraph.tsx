@@ -24,7 +24,7 @@ const FX = [
 
 type Group = 'center' | 'public' | 'soon' | 'private' | 'repo' | 'repoDark' | 'repoPrivate'
 type Node = {
-  id: string; name: string; group: Group; url?: string; desc?: string; parent?: string
+  id: string; name: string; group: Group; url?: string; desc?: string; parent?: string; featured?: boolean
   // repo nodes only (public repos come from data/repos.json, generated at build; private repos are anonymous)
   kind?: 'repo'; zone?: 'live' | 'dark'; gh?: string; home?: string | null; lang?: string | null; owner?: string; fork?: boolean
 }
@@ -32,6 +32,8 @@ type Repo = { full: string; name: string; owner: string; desc: string; url: stri
 type Status = 'checking' | 'up' | 'unknown' | 'down'
 
 const COLORS: Record<Group, string> = { center: '#ffe9c7', public: '#4fd1e0', soon: '#f08a3c', private: '#c43b72', repo: '#b9f3ff', repoDark: '#8f8aa8', repoPrivate: '#b0507f' }
+const FEATURED = '#7af0ff'
+const nodeColor = (n: Node) => (n.featured ? FEATURED : COLORS[n.group])
 
 const nodes: Node[] = [{ id: data.center.id, name: data.center.name, group: 'center' }, ...(data.nodes as Node[])]
 const links = (data.nodes as Node[]).map((n) => ({ source: n.parent || data.center.id, target: n.id }))
@@ -46,9 +48,11 @@ const repoLinks: { source: string; target: string }[] = []
   repoNodes.push({ id, name: r.name, group: r.live ? 'repo' : 'repoDark', kind: 'repo', zone: r.live ? 'live' : 'dark', parent: r.live ? sites[0] || data.center.id : undefined, desc: r.desc || undefined, gh: r.url, home: r.homepage, lang: r.lang, owner: r.owner, fork: r.fork })
   if (r.live) (sites.length ? sites : [data.center.id]).forEach((s) => repoLinks.push({ source: s, target: id }))
 })
-const PRIVATE = repoData.private as { count: number; linkedSites: string[] }
+const PRIVATE = repoData.private as { count: number; linkedSites: (string | null)[] }
+const LINKED_PRIVATE = PRIVATE.linkedSites.filter((id) => id && siteIds.has(id)).length
 for (let i = 0; i < PRIVATE.count; i++) {
-  const site = PRIVATE.linkedSites[i] && siteIds.has(PRIVATE.linkedSites[i]) ? PRIVATE.linkedSites[i] : undefined
+  const linked = PRIVATE.linkedSites[i]
+  const site = linked && siteIds.has(linked) ? linked : undefined
   const id = `p:${i}`
   repoNodes.push({ id, name: 'Private repo', group: 'repoPrivate', kind: 'repo', zone: site ? 'live' : 'dark', parent: site })
   if (site) repoLinks.push({ source: site, target: id })
@@ -120,6 +124,7 @@ const STATUS_DOT: Record<Status, string> = { checking: '#6b6963', up: '#5fdf8f',
 
 function tag(n: Node) {
   if (n.kind === 'repo') return n.group === 'repoPrivate' ? 'Private repo' : 'Public repo'
+  if (n.featured) return 'Featured'
   return n.group === 'private' ? 'Private' : n.group === 'soon' ? 'Coming soon' : n.group === 'center' ? 'Core' : 'Public'
 }
 
@@ -170,7 +175,7 @@ function labelSprite(T: any, n: Node, mobile: boolean, small = false) {
   g.fillStyle = priv ? 'rgba(236,234,228,0.85)' : '#f4f2ec'
   g.fillText(n.name, 256, 52)
   g.font = '600 17px Inter, system-ui, sans-serif'
-  g.fillStyle = COLORS[n.group]
+  g.fillStyle = nodeColor(n)
   const sub = tag(n).toUpperCase().split('').join(' ')
   const w = g.measureText(sub).width
   if (priv) {
@@ -259,6 +264,7 @@ function buildScene(el: HTMLDivElement, fx: boolean, onSelect: (n: Node | null) 
   const seg = mobile ? 24 : 40
   const glowOp = (n: Node) => {
     if (n.kind === 'repo') return n.group === 'repo' ? 0.95 : n.group === 'repoPrivate' ? (n.zone === 'live' ? 0.6 : 0.45) : 0.62
+    if (n.featured) return 0.78
     return n.group === 'center' ? 0.6 : n.group === 'private' ? 0.18 : 0.42
   }
   type NObj = { node: Node; group: any; core: any; glow: any; label: any | null; base: number }
@@ -266,22 +272,26 @@ function buildScene(el: HTMLDivElement, fx: boolean, onSelect: (n: Node | null) 
   const pickables: any[] = []
   nodes.forEach((n) => {
     const g = new T.Group(); g.position.set(...pos[n.id]); scene.add(g)
-    const col = new T.Color(COLORS[n.group])
-    const r = n.group === 'center' ? 10 : n.parent ? 3.6 : 5.6
+    const col = new T.Color(nodeColor(n))
+    const r = n.group === 'center' ? 10 : n.featured ? 7.4 : n.parent ? 3.6 : 5.6
     let mat
     if (n.group === 'center') mat = new T.MeshBasicMaterial({ color: new T.Color('#ffe2b8') })
     else if (n.group === 'private') mat = new T.MeshStandardMaterial({ color: 0x2a1622, emissive: col, emissiveIntensity: 0.18, roughness: 0.35, metalness: 0.1, transparent: true, opacity: 0.78 })
-    else mat = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.35), emissive: col, emissiveIntensity: n.group === 'soon' ? 0.55 : 0.9, roughness: 0.45, metalness: 0.2 })
+    else mat = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(0.35), emissive: col, emissiveIntensity: n.featured ? 1.15 : n.group === 'soon' ? 0.55 : 0.9, roughness: 0.45, metalness: 0.2 })
     const core = new T.Mesh(new T.SphereGeometry(r, seg, seg), mat); g.add(core)
     g.add(new T.Mesh(new T.SphereGeometry(r * 1.35, seg, seg), new T.ShaderMaterial({
       vertexShader: ATMO_VS, fragmentShader: ATMO_FS, side: T.BackSide, transparent: true, depthWrite: false, blending: T.AdditiveBlending,
-      uniforms: { uColor: { value: n.group === 'center' ? new T.Color('#ffb46b') : col }, uPower: { value: n.group === 'private' ? 3.0 : 2.0 }, uOpacity: { value: n.group === 'private' ? 0.45 : 1.0 } },
+      uniforms: { uColor: { value: n.group === 'center' ? new T.Color('#ffb46b') : col }, uPower: { value: n.group === 'private' ? 3.0 : 2.0 }, uOpacity: { value: n.group === 'private' ? 0.45 : n.featured ? 1.25 : 1.0 } },
     })))
     const glow = new T.Sprite(new T.SpriteMaterial({ map: glowTex, color: n.group === 'center' ? new T.Color('#ffcf8a') : col, transparent: true, depthWrite: false, blending: T.AdditiveBlending, opacity: glowOp(n) }))
-    const gs = r * (n.group === 'center' ? 5.5 : 4); glow.scale.set(gs, gs, 1); g.add(glow)
+    const gs = r * (n.group === 'center' ? 5.5 : n.featured ? 5.2 : 4); glow.scale.set(gs, gs, 1); g.add(glow)
     if (n.group === 'private') {
       const ring = new T.Mesh(new T.TorusGeometry(r * 1.55, 0.25, 8, 48), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.35 }))
       ring.rotation.x = Math.PI / 2.4; g.add(ring)
+    }
+    if (n.featured) {
+      const ring = new T.Mesh(new T.TorusGeometry(r * 1.7, 0.18, 8, 64), new T.MeshBasicMaterial({ color: new T.Color('#ffe9c7'), transparent: true, opacity: 0.7 }))
+      ring.rotation.x = Math.PI / 2.15; g.add(ring)
     }
     const label = labelSprite(T, n, mobile); label.position.set(0, r + (n.group === 'center' ? 8 : 6), 0); g.add(label)
     core.userData.id = n.id; pickables.push(core)
@@ -324,7 +334,7 @@ function buildScene(el: HTMLDivElement, fx: boolean, onSelect: (n: Node | null) 
     const mid = A.clone().add(B).multiplyScalar(0.5); mid.y += A.distanceTo(B) * 0.18
     const curve = new T.QuadraticBezierCurve3(A, mid, B)
     const tgt = objs[l.target].node
-    const col = new T.Color(COLORS[tgt.group])
+    const col = new T.Color(nodeColor(tgt))
     const isRepo = tgt.kind === 'repo'
     const op = isRepo ? 0.12 : tgt.group === 'private' ? 0.16 : 0.34
     const line = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(40)), new T.LineBasicMaterial({ color: col, transparent: true, opacity: op, blending: T.AdditiveBlending, depthWrite: false }))
@@ -461,7 +471,14 @@ function buildScene(el: HTMLDivElement, fx: boolean, onSelect: (n: Node | null) 
 }
 
 const GRAD = 'bg-gradient-to-r from-[#ffe9c7] via-[#ff8fbf] to-[#4fd1e0] bg-clip-text text-transparent'
-const LEGEND: [Group, string][] = [['public', 'Public site'], ['soon', 'Coming soon'], ['private', 'Private'], ['repo', 'Live repo'], ['repoDark', 'Outer Darkness repo']]
+const LEGEND: { color: string; label: string }[] = [
+  { color: FEATURED, label: 'Featured' },
+  { color: COLORS.public, label: 'Public site' },
+  { color: COLORS.soon, label: 'Coming soon' },
+  { color: COLORS.private, label: 'Private' },
+  { color: COLORS.repo, label: 'Live repo' },
+  { color: COLORS.repoDark, label: 'Outer Darkness repo' },
+]
 
 export default function EcosystemGraph() {
   const box = useRef<HTMLDivElement>(null)
@@ -520,19 +537,33 @@ export default function EcosystemGraph() {
             <h1 className={`display-title mt-2 text-5xl sm:text-7xl ${GRAD}`}>My Ecosystem</h1>
             <p className="mt-2 max-w-md text-sm text-white/65">Everything I build and run, in one universe. Drag to orbit, pinch or scroll to zoom, tap a world.</p>
             <p className="mt-3 text-[11px] uppercase tracking-[0.22em] text-white/45">{nodes.length - 1} worlds · {REPO_STATS.total} repos · {REPO_STATS.dark} in the Outer Darkness</p>
+            {nodes.filter((n) => n.featured && n.url).map((n) => (
+              <a key={n.id} href={n.url} target="_blank" rel="noopener noreferrer" className="pointer-events-auto mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#7af0ff]/40 bg-[#7af0ff]/10 px-3 py-1.5 text-xs font-semibold text-[#d9fbff] hover:border-[#7af0ff] hover:bg-[#7af0ff]/20 sm:text-sm">
+                <span className="inline-block h-2 w-2 shrink-0 rounded-full bg-[#7af0ff] shadow-[0_0_10px_#7af0ff]" />
+                <span className="truncate">Featured: {n.name}</span>
+              </a>
+            ))}
           </div>
-          <div className="pointer-events-none absolute bottom-4 right-4 flex flex-col gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] text-white/70 backdrop-blur-md">
-            {LEGEND.map(([g, label]) => (
-              <span key={g} className="inline-flex items-center gap-2">
-                <span className="inline-block h-2 w-2 rounded-full" style={{ background: COLORS[g], boxShadow: `0 0 8px ${COLORS[g]}` }} />
-                {label}
+          <div className="pointer-events-none absolute bottom-4 right-4 hidden flex-col gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[11px] text-white/70 backdrop-blur-md sm:flex">
+            {LEGEND.map((item) => (
+              <span key={item.label} className="inline-flex items-center gap-2">
+                <span className="inline-block h-2 w-2 rounded-full" style={{ background: item.color, boxShadow: `0 0 8px ${item.color}` }} />
+                {item.label}
+              </span>
+            ))}
+          </div>
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-wrap gap-x-3 gap-y-1 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 text-[10px] text-white/70 backdrop-blur-md sm:hidden">
+            {LEGEND.map((item) => (
+              <span key={item.label} className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: item.color, boxShadow: `0 0 8px ${item.color}` }} />
+                {item.label}
               </span>
             ))}
           </div>
           {mode === 'loading' && <p className="absolute inset-0 grid place-items-center text-sm tracking-[0.3em] text-white/50">LOADING UNIVERSE…</p>}
           {selected && (
-            <div className="absolute bottom-4 left-4 right-4 max-w-sm rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-xl sm:right-auto sm:w-80" style={{ boxShadow: `0 0 0 1px ${COLORS[selected.group]}33, 0 10px 50px ${COLORS[selected.group]}22` }}>
-              <p className="text-[11px] uppercase tracking-[0.25em]" style={{ color: COLORS[selected.group] }}>{selected.group === 'private' ? '🔒 ' : ''}{tag(selected)}</p>
+            <div className="absolute bottom-16 left-4 right-4 max-w-sm rounded-2xl border border-white/15 bg-white/[0.06] p-5 backdrop-blur-xl sm:bottom-4 sm:right-auto sm:w-80" style={{ boxShadow: `0 0 0 1px ${nodeColor(selected)}33, 0 10px 50px ${nodeColor(selected)}22` }}>
+              <p className="text-[11px] uppercase tracking-[0.25em]" style={{ color: nodeColor(selected) }}>{selected.group === 'private' ? '🔒 ' : ''}{tag(selected)}</p>
               <p className="mt-1 text-xl font-semibold text-white">{selected.name}{dot(selected.id)}</p>
               {selected.desc && <p className="mt-1 text-sm text-white/70">{selected.desc}</p>}
               {selected.kind === 'repo' ? (
@@ -571,11 +602,20 @@ export default function EcosystemGraph() {
         </div>
       )}
 
+      {nodes.filter((n) => n.featured && n.url).map((n) => (
+        <a key={n.id} href={n.url} target="_blank" rel="noopener noreferrer" className="mt-10 block rounded-2xl border border-[#7af0ff]/35 bg-gradient-to-r from-[#7af0ff]/12 via-white/[0.04] to-[#ffe9c7]/10 p-5 shadow-[0_0_40px_rgba(122,240,255,0.12)] transition hover:border-[#7af0ff]/70 sm:p-6">
+          <p className="text-xs uppercase tracking-[0.22em] text-[#7af0ff]">Featured</p>
+          <p className="mt-2 text-2xl font-semibold text-white sm:text-3xl">{n.name}{dot(n.id)}</p>
+          {n.desc && <p className="mt-2 max-w-2xl text-sm text-white/70 sm:text-base">{n.desc}</p>}
+          <p className="mt-4 text-sm font-semibold text-[#d9fbff]">Open {n.name} ↗</p>
+        </a>
+      ))}
+
       <h2 className="display-title mt-12 text-3xl text-white">All properties</h2>
       <ul className="mt-4 grid gap-3 sm:grid-cols-2">
         {nodes.filter((n) => n.group !== 'center').map((n) => (
-          <li key={n.id} className="glass rounded-xl p-4">
-            <p className="text-xs uppercase tracking-[0.2em]" style={{ color: COLORS[n.group] }}>{n.group === 'private' ? '🔒 ' : ''}{tag(n)}</p>
+          <li key={n.id} className={`glass rounded-xl p-4 ${n.featured ? 'border-[#7af0ff]/40 bg-[#7af0ff]/[0.07] sm:col-span-2' : ''}`}>
+            <p className="text-xs uppercase tracking-[0.2em]" style={{ color: nodeColor(n) }}>{n.group === 'private' ? '🔒 ' : ''}{tag(n)}</p>
             <p className="mt-1 font-semibold text-white">
               {n.group === 'public' && n.url
                 ? <a href={n.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-white">{n.name}</a>
@@ -606,7 +646,7 @@ export default function EcosystemGraph() {
           ))}
         </ul>
       </details>
-      <p className="mt-4 text-sm text-white/55">🔒 Plus {REPO_STATS.priv} private repositories (names hidden){PRIVATE.linkedSites.length ? `, ${PRIVATE.linkedSites.length} of which power the private tools above` : ''}.</p>
+      <p className="mt-4 text-sm text-white/55">🔒 Plus {REPO_STATS.priv} private repositories (names hidden){LINKED_PRIVATE ? `, ${LINKED_PRIVATE} of which power the private tools above` : ''}.</p>
     </section>
   )
 }
