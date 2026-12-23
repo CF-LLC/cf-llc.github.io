@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-17T03:50:15.150Z",
+ "generatedAt": "2026-12-23T15:08:10.782Z",
  "public": [
   {
    "full": "CF-LLC/.github",
@@ -55,7 +55,7 @@
    "lang": "TypeScript",
    "fork": false,
    "archived": false,
-   "pushed": "2026-10-17",
+   "pushed": "2026-12-21",
    "sites": [
     "site"
    ],
@@ -111,14 +111,12 @@
    "owner": "CF-LLC",
    "desc": "Create professional sales funnels with our drag-and-drop builder. No coding required.",
    "url": "https://github.com/CF-LLC/funnel-maker",
-   "homepage": "https://funnels.saasnation.site/",
+   "homepage": "https://myfunnelr.vercel.app/",
    "lang": "TypeScript",
    "fork": false,
    "archived": false,
-   "pushed": "2026-10-17",
-   "sites": [
-    "funnels"
-   ],
+   "pushed": "2026-12-22",
+   "sites": [],
    "live": true
   },
   {
@@ -168,6 +166,22 @@
    "live": true
   },
   {
+   "full": "CF-LLC/ocean-dive",
+   "name": "ocean-dive",
+   "owner": "CF-LLC",
+   "desc": "",
+   "url": "https://github.com/CF-LLC/ocean-dive",
+   "homepage": "https://cf-llc.github.io/ocean-dive/",
+   "lang": "JavaScript",
+   "fork": false,
+   "archived": false,
+   "pushed": "2026-10-22",
+   "sites": [
+    "ocean-dive"
+   ],
+   "live": true
+  },
+  {
    "full": "CF-LLC/passive-income-tracker",
    "name": "passive-income-tracker",
    "owner": "CF-LLC",
@@ -209,7 +223,7 @@
    "lang": "TypeScript",
    "fork": false,
    "archived": false,
-   "pushed": "2026-10-10",
+   "pushed": "2026-11-21",
    "sites": [
     "site"
    ],
@@ -255,7 +269,7 @@
    "lang": "TypeScript",
    "fork": false,
    "archived": false,
-   "pushed": "2026-10-17",
+   "pushed": "2026-12-22",
    "sites": [
     "spockshop",
     "blog"
@@ -956,7 +970,6 @@
   "linkedSites": [
    "hq",
    "sales",
-   "bounty",
    "ig",
    "saasnation"
   ]

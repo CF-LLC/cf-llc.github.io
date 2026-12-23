@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit this file to add or change nodes. Public nodes need a url. Private nodes must NOT have a url or hostname: only a generic name.",
+  "_comment": "Edit this file to add or change nodes. Public nodes need a url. Private nodes must NOT have a url or hostname: only a generic name. featured: true highlights a public node.",
   "center": {
     "id": "cfllc",
     "name": "CF LLC"
@@ -37,6 +37,14 @@
       "desc": "Request a free homepage mockup"
     },
     {
+      "id": "ocean-dive",
+      "name": "Ocean Dive",
+      "group": "public",
+      "featured": true,
+      "url": "https://cf-llc.github.io/ocean-dive/",
+      "desc": "A real-scale dive from the surface to Challenger Deep"
+    },
+    {
       "id": "spockshop",
       "name": "SpockShop",
       "group": "public",
@@ -50,14 +58,6 @@
       "parent": "spockshop",
       "url": "https://blog.spockshop.com/",
       "desc": "Blog"
-    },
-    {
-      "id": "funnels",
-      "name": "Funnels",
-      "group": "public",
-      "parent": "saasnation",
-      "url": "https://funnels.saasnation.site/",
-      "desc": "Funnel maker"
     },
     {
       "id": "saasnation",
@@ -95,16 +95,6 @@
       "id": "ig",
       "name": "Instagram tools",
       "group": "private"
-    },
-    {
-      "id": "bounty",
-      "name": "Bounty tracker",
-      "group": "private"
-    },
-    {
-      "id": "chess",
-      "name": "Chess Coach Copilot preview",
-      "group": "private"
     }
   ],
   "repos": {
@@ -127,8 +117,8 @@
       "CF-LLC/cf-llc.github.io": [
         "site"
       ],
-      "CF-LLC/funnel-maker": [
-        "funnels"
+      "CF-LLC/ocean-dive": [
+        "ocean-dive"
       ]
     },
     "private": {
@@ -136,13 +126,12 @@
       "linkedSites": [
         "hq",
         "sales",
-        "bounty",
         "ig",
         "saasnation"
       ]
     },
     "homepageOverride": {
-      "CF-LLC/funnel-maker": "https://funnels.saasnation.site/"
+      "CF-LLC/ocean-dive": "https://cf-llc.github.io/ocean-dive/"
     }
   }
 }
